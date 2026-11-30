@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c110c" />
+    <meta
+      name="description"
+      content="A faithful little Snake game wrapped in a Nokia 3310-style keypad. Eat apples, grow, survive."
+    />
+    <title>SNAKE — Nokia 3310 Edition</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23b6ca8f'/%3E%3Crect x='2' y='8' width='4' height='4' fill='%2323301a'/%3E%3Crect x='6' y='8' width='4' height='4' fill='%2323301a'/%3E%3Crect x='10' y='8' width='4' height='4' fill='%2323301a'/%3E%3Crect x='13' y='4' width='2' height='2' fill='%2323301a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <main class="stage">
+      <section class="phone-wrap" aria-label="Nokia 3310 game phone">
+        <div class="phone">
+          <span class="phone__nub phone__nub--volume" aria-hidden="true"></span>
+          <span class="phone__nub phone__nub--power" aria-hidden="true"></span>
+
+          <div class="phone__top">
+            <span class="earpiece" aria-hidden="true"></span>
+            <span class="brand">NOKIA</span>
+          </div>
+
+          <div class="screen-bezel">
+            <div class="lcd">
+              <div class="lcd__hud">
+                <span class="hud__item">SCORE <b id="score">000</b></span>
+                <span class="hud__item">HI <b id="hudBest">000</b></span>
+                <span class="hud__item">LV <b id="level">1</b></span>
+              </div>
+              <canvas
+                id="game"
+                width="320"
+                height="240"
+                role="img"
+                aria-label="Snake game screen. The snake is waiting on the menu. Press OK or an arrow key to play."
+              ></canvas>
+              <div class="lcd__glare" aria-hidden="true"></div>
+              <div class="lcd__scanlines" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="softkeys" role="group" aria-label="Soft keys">
+            <button class="softkey" id="newBtn" type="button" aria-label="New game">
+              <span class="softkey__label">NEW</span>
+            </button>
+            <button
+              class="softkey is-on"
+              id="soundBtn"
+              type="button"
+              aria-label="Toggle sound"
+              aria-pressed="true"
+            >
+              <span class="softkey__led" aria-hidden="true"></span>
+              <span class="softkey__label">SOUND</span>
+            </button>
+          </div>
+
+          <div class="nav">
+            <div class="dpad" role="group" aria-label="Direction pad">
+              <button class="dpad__btn dpad__btn--up" type="button" data-action="up" aria-label="Move up">
+                <span class="tri tri--up" aria-hidden="true"></span>
+              </button>
+              <button class="dpad__btn dpad__btn--left" type="button" data-action="left" aria-label="Move left">
+                <span class="tri tri--left" aria-hidden="true"></span>
+              </button>
+              <button class="dpad__btn dpad__btn--ok" type="button" data-action="ok" aria-label="OK, start or pause">
+                OK
+              </button>
+              <button class="dpad__btn dpad__btn--right" type="button" data-action="right" aria-label="Move right">
+                <span class="tri tri--right" aria-hidden="true"></span>
+              </button>
+              <button class="dpad__btn dpad__btn--down" type="button" data-action="down" aria-label="Move down">
+                <span class="tri tri--down" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="keypad" role="group" aria-label="Numeric keypad">
+            <button class="key" type="button" data-num="1" aria-label="1, toggle sound">
+              <span class="key__num">1</span><span class="key__sub">&#9834;</span>
+            </button>
+            <button class="key" type="button" data-num="2" aria-label="2, move up">
+              <span class="key__num">2</span><span class="key__sub">abc</span>
+            </button>
+            <button class="key" type="button" data-num="3" aria-label="3">
+              <span class="key__num">3</span><span class="key__sub">def</span>
+            </button>
+            <button class="key" type="button" data-num="4" aria-label="4, move left">
+              <span class="key__num">4</span><span class="key__sub">ghi</span>
+            </button>
+            <button class="key" type="button" data-num="5" aria-label="5, pause or resume">
+              <span class="key__num">5</span><span class="key__sub">jkl</span>
+            </button>
+            <button class="key" type="button" data-num="6" aria-label="6, move right">
+              <span class="key__num">6</span><span class="key__sub">mno</span>
+            </button>
+            <button class="key" type="button" data-num="7" aria-label="7">
+              <span class="key__num">7</span><span class="key__sub">pqrs</span>
+            </button>
+            <button class="key" type="button" data-num="8" aria-label="8, move down">
+              <span class="key__num">8</span><span class="key__sub">tuv</span>
+            </button>
+            <button class="key" type="button" data-num="9" aria-label="9">
+              <span class="key__num">9</span><span class="key__sub">wxyz</span>
+            </button>
+            <button class="key" type="button" data-num="star" aria-label="Star key">
+              <span class="key__num">&#42;</span><span class="key__sub">+</span>
+            </button>
+            <button class="key" type="button" data-num="0" aria-label="0">
+              <span class="key__num">0</span><span class="key__sub">space</span>
+            </button>
+            <button class="key" type="button" data-num="hash" aria-label="Hash key">
+              <span class="key__num">#</span><span class="key__sub">&#8679;</span>
+            </button>
+          </div>
+
+          <div class="phone__footer" aria-hidden="true"><span>3310</span></div>
+        </div>
+      </section>
+
+      <aside class="info">
+        <p class="eyebrow">Nokia 3310 &middot; Snake II</p>
+        <h1>SNAKE</h1>
+        <p class="tagline">Eat the apples. Grow longer. Slip off one edge and back in the other &mdash; just don't bite yourself.</p>
+
+        <div class="scoreboard" aria-label="Scoreboard">
+          <div class="score-cell">
+            <span>High score</span>
+            <strong id="infoBest">000</strong>
+          </div>
+          <div class="score-cell">
+            <span>Last run</span>
+            <strong id="infoLast">&mdash;</strong>
+          </div>
+        </div>
+
+        <div class="howto">
+          <h2>How to play</h2>
+          <ul class="legend">
+            <li>
+              <span class="legend__keys" aria-hidden="true"><kbd class="kbd--arrow">&uarr;</kbd><kbd class="kbd--arrow">&darr;</kbd><kbd class="kbd--arrow">&larr;</kbd><kbd class="kbd--arrow">&rarr;</kbd></span>
+              <span>Steer the snake <em>(or WASD / 2 4 6 8)</em></span>
+            </li>
+            <li>
+              <span class="legend__keys" aria-hidden="true"><kbd class="kbd--wide">OK</kbd><kbd class="kbd--wide">Space</kbd></span>
+              <span>Start, pause &amp; resume</span>
+            </li>
+            <li>
+              <span class="legend__keys" aria-hidden="true"><kbd>N</kbd><kbd>M</kbd></span>
+              <span>New game &amp; mute</span>
+            </li>
+          </ul>
+        </div>
+
+        <button class="sound-toggle is-on" id="infoSound" type="button" aria-pressed="true">
+          <span class="sound-toggle__dot" aria-hidden="true"></span>
+          <span class="sound-toggle__text">Sound on</span>
+        </button>
+
+        <p class="footer-note">No bars. No Wi-Fi. Just snake.</p>
+      </aside>
+    </main>
+
+    <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+    <script src="game.js" defer></script>
+  </body>
+</html>

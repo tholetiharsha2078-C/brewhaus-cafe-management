@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .canvas{width:1080px;height:1080px;padding:56px 64px 0;}
+  header{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brandmark{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);}
+  .brandmark span{font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:-.02em;}
+  .brandtxt .a{font-size:16px;font-weight:700;letter-spacing:.02em;color:#E7EDFB;}
+  .brandtxt .b{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7E8DB0;margin-top:2px;}
+
+  .art{position:absolute;top:-70px;right:-130px;width:700px;opacity:.5;z-index:0;transform:rotate(-6deg);
+    filter:drop-shadow(0 40px 80px rgba(66,133,244,.26));
+    -webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);
+    mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);}
+
+  .badge{position:relative;z-index:3;display:inline-flex;align-items:center;gap:10px;margin-top:88px;
+    padding:11px 20px;border-radius:999px;background:rgba(52,168,83,.13);border:1px solid rgba(52,168,83,.42);
+    color:#8CE8B0;font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#34A853;box-shadow:0 0 14px #34A853;display:block;}
+
+  .head{position:relative;z-index:3;margin-top:26px;}
+  .head .l1{font-family:'Space Grotesk';font-weight:700;font-size:158px;line-height:.8;letter-spacing:-.05em;color:#fff;
+    text-shadow:0 30px 80px rgba(0,0,0,.7);}
+  .head .l2{margin-top:6px;}
+  .head .l2 em{font-family:'Space Grotesk';font-style:italic;font-weight:700;font-size:192px;line-height:.82;
+    letter-spacing:-.055em;display:inline-block;transform:skewX(-6deg);}
+
+  .sub{position:relative;z-index:3;margin-top:34px;font-size:26px;line-height:1.45;color:#B9C6E4;font-weight:500;
+    max-width:820px;letter-spacing:-.01em;}
+  .sub b{color:#fff;font-weight:750;}
+
+  .checks{position:relative;z-index:3;margin-top:34px;display:flex;flex-direction:column;gap:12px;}
+  .ck{display:flex;align-items:center;gap:14px;font-size:21px;font-weight:650;color:#DCE5F8;letter-spacing:-.01em;}
+  .ck .m{width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+    background:rgba(52,168,83,.16);border:1px solid rgba(52,168,83,.42);}
+  .ck .m svg{width:14px;height:14px;}
+
+  .next{position:absolute;left:64px;right:64px;bottom:118px;z-index:4;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:22px 26px;border-radius:20px;border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
+  .next .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8FA0C6;}
+  .next .t{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:5px;color:#fff;}
+  .next .a{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;}
+  .band{position:absolute;left:0;right:0;bottom:0;z-index:4;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border-top:1px solid rgba(255,255,255,.13);padding:20px 64px 30px;}
+  .band .row{display:flex;align-items:center;justify-content:space-between;}
+  .band .l{font-size:15px;font-weight:750;color:#E9EEFB;letter-spacing:.01em;}
+  .band .l span{display:block;font-size:12.5px;font-weight:600;color:#8B9AB8;letter-spacing:.06em;margin-top:4px;
+    text-transform:uppercase;}
+  .tools{display:flex;gap:9px;font-size:13px;font-weight:650;color:#AEBBD8;}
+  .tchip{padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);}
+  .fbar{position:absolute;left:0;right:0;bottom:0;height:8px;z-index:6;
+    background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC04,#34A853);}
+</style></head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <img class="art" src="cloud.svg" alt="">
+
+  <header>
+    <div class="brand">
+      <div class="brandmark"><span>GDG</span></div>
+      <div class="brandtxt">
+        <div class="a">GDG on Campus · PW Institute of Innovation</div>
+        <div class="b">Bengaluru · Build with AI</div>
+      </div>
+    </div>
+    <div class="chip"><span class="dot" style="color:#34A853;background:#34A853"></span>Recap</div>
+  </header>
+
+  <div class="badge"><i></i>CloudSprint · 23 Nov 2026</div>
+
+  <div class="head">
+    <div class="l1">WE</div>
+    <div class="l2"><em class="grad-text">SHIPPED.</em></div>
+  </div>
+
+  <div class="sub">Three hours, one room, and a roomful of <b>first deployments</b>. This is what CloudSprint looked like.</div>
+
+  <div class="checks">
+    <div class="ck"><div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="#6BE39A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg></div>Live agent demos in Antigravity — editor, terminal and browser</div>
+    <div class="ck"><div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="#6BE39A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg></div>Idea → deployed app, with Gemini and Supabase in the loop</div>
+    <div class="ck"><div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="#6BE39A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6"/></svg></div>Goodies handed out. PromptWars prep, officially loaded</div>
+  </div>
+
+  <div class="next">
+    <div><div class="k">Next up</div><div class="t">PromptWars. Let's see what you build.</div></div>
+    <div class="a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B1226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <div class="band">
+    <div class="row">
+      <div class="l">Pre-Hackathon Workshop for PromptWars<span>PW Institute of Innovation · Bengaluru</span></div>
+      <div class="tools">
+        <span class="tchip">Google Cloud</span><span class="tchip">Antigravity</span><span class="tchip">Supabase</span>
+      </div>
+    </div>
+  </div>
+  <div class="fbar"></div>
+</div>
+</body></html>

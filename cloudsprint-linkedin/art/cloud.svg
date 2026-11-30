@@ -1,0 +1,39 @@
+<svg viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6EA8FF" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#6EA8FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+    <path id="cl" d="M130 340C66 340 22 298 22 250C22 197 66 158 118 156C130 94 184 56 242 62C298 68 340 106 352 156C408 146 458 188 458 246C458 298 416 340 362 340Z"/>
+    <clipPath id="cc"><use href="#cl"/></clipPath>
+  </defs>
+
+  <ellipse cx="250" cy="250" rx="330" ry="190" fill="url(#glow)"/>
+
+  <g clip-path="url(#cc)" style="mix-blend-mode:screen">
+    <g filter="url(#blur8)">
+      <circle cx="150" cy="300" r="150" fill="#4285F4" fill-opacity=".9"/>
+      <circle cx="300" cy="140" r="140" fill="#EA4335" fill-opacity=".78"/>
+      <circle cx="420" cy="290" r="130" fill="#FBBC04" fill-opacity=".7"/>
+      <circle cx="60" cy="120" r="120" fill="#4285F4" fill-opacity=".62"/>
+      <circle cx="250" cy="380" r="140" fill="#34A853" fill-opacity=".7"/>
+    </g>
+    <g stroke="#fff" stroke-opacity=".09" stroke-width="1">
+      <path d="M0 90 H480M0 150 H480M0 210 H480M0 270 H480M0 330 H480"/>
+      <path d="M60 0 V360M140 0 V360M220 0 V360M300 0 V360M380 0 V360M460 0 V360"/>
+    </g>
+    <use href="#cl" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
+  </g>
+
+  <g stroke="#F2F7FF" stroke-width="1.5" fill="none" opacity=".45">
+    <path d="M118 268 L186 196 L258 236 L330 168 L400 224"/>
+    <path d="M186 196 L232 124 L292 148"/>
+    <path d="M258 236 L292 302"/>
+  </g>
+  <g fill="#fff" opacity=".8">
+    <circle cx="118" cy="268" r="4"/><circle cx="186" cy="196" r="5"/><circle cx="258" cy="236" r="4"/>
+    <circle cx="330" cy="168" r="5"/><circle cx="400" cy="224" r="3.5"/><circle cx="232" cy="124" r="3.5"/>
+    <circle cx="292" cy="148" r="3"/><circle cx="292" cy="302" r="3"/>
+  </g>
+</svg>

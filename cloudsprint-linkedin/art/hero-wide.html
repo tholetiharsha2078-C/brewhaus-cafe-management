@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .canvas{width:1200px;height:627px;padding:40px 52px 0;}
+  .art{position:absolute;top:-130px;right:-150px;width:700px;opacity:.62;transform:rotate(-8deg);
+    filter:drop-shadow(0 40px 80px rgba(66,133,244,.25));
+    -webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);
+    mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);}
+  .fade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,7,14,.97) 26%,rgba(5,7,14,.82) 46%,rgba(5,7,14,.1) 76%);z-index:1;}
+  .inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;}
+
+  header{display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brandmark{width:42px;height:42px;border-radius:13px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));display:grid;place-items:center;}
+  .brandmark span{font-family:'Space Grotesk';font-weight:700;font-size:14px;}
+  .brandtxt .a{font-size:15px;font-weight:700;color:#E7EDFB;}
+  .brandtxt .b{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7E8DB0;margin-top:2px;}
+
+  .badges{display:flex;gap:10px;margin-top:20px;}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+    font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .b1{background:rgba(251,188,4,.13);border:1px solid rgba(251,188,4,.42);color:#FFD466;}
+  .b1 i{width:7px;height:7px;border-radius:50%;background:#FBBC04;box-shadow:0 0 12px #FBBC04;display:block;}
+  .b2{border:1px solid rgba(255,255,255,.16);color:#C6D2EC;background:rgba(255,255,255,.05);}
+  .b2 b{color:#fff;font-weight:800;}
+
+  .wordwrap{margin-top:14px;}
+  .cloud-word{font-family:'Space Grotesk';font-weight:700;font-size:100px;line-height:.76;letter-spacing:-.045em;color:#fff;
+    text-shadow:0 24px 60px rgba(0,0,0,.6);}
+  .sprint{margin-top:4px;}
+  .sprint em{font-family:'Space Grotesk';font-style:italic;font-weight:700;font-size:130px;line-height:.82;
+    letter-spacing:-.055em;transform:skewX(-6deg);display:inline-block;}
+
+  .sub{margin-top:14px;display:flex;align-items:center;gap:11px;font-size:17.5px;font-weight:600;color:#D5DEF4;}
+  .gpill{padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);font-size:15.5px;font-weight:700;color:#fff;}
+
+  .hook{margin-top:26px;}
+  .h1{font-size:27px;font-weight:800;letter-spacing:-.02em;color:#EDF2FF;}
+  .h1 .grad-text{font-weight:800;}
+  .tools{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:13px;font-weight:650;color:#A9B7D6;}
+  .tchip{padding:6px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);}
+  .spacer{flex:1;}
+  .band{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    margin:0 -52px;padding:16px 52px;
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+    border-top:1px solid rgba(255,255,255,.13);}
+  .mini{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:650;color:#DCE5F8;white-space:nowrap;}
+  .mini svg{width:17px;height:17px;flex:0 0 auto;}
+  .mini b{font-weight:800;color:#fff;}
+  .mini + .mini{padding-left:16px;border-left:1px solid rgba(255,255,255,.12);}
+  .cta{display:flex;align-items:center;gap:10px;padding:13px 20px;border-radius:13px;
+    background:linear-gradient(100deg,#1B3FD8,#4285F4 38%,#7B5BF0 62%,#EA4335 88%,#FBBC04);
+    font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap;
+    box-shadow:0 18px 44px -18px rgba(66,133,244,.95), inset 0 1px 0 rgba(255,255,255,.3);}
+  .fbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC04,#34A853);z-index:6;}
+</style></head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <img class="art" src="cloud.svg" alt="">
+  <div class="fade"></div>
+  <div class="inner">
+    <header>
+      <div class="brand">
+        <div class="brandmark"><span>GDG</span></div>
+        <div class="brandtxt">
+          <div class="a">GDG on Campus · PW Institute of Innovation</div>
+          <div class="b">Bengaluru · Build with AI</div>
+        </div>
+      </div>
+      <div class="chip" style="font-size:13px;padding:8px 14px"><span class="dot" style="color:#34A853;background:#34A853"></span>Seats limited</div>
+    </header>
+
+    <div class="badges">
+      <div class="badge b1"><i></i>Pre-Hackathon Workshop</div>
+      <div class="badge b2">for <b>PromptWars</b></div>
+    </div>
+
+    <div class="wordwrap">
+      <div class="cloud-word">CLOUD</div>
+      <div class="sprint"><em class="grad-text">SPRINT</em></div>
+    </div>
+
+    <div class="sub">Powered by <span class="gpill">Google Cloud</span> × <span class="gpill">Antigravity</span></div>
+
+    <div class="hook">
+      <div class="h1">3 hours. Zero setup. <span class="grad-text">Ship something real.</span></div>
+      <div class="tools">
+        <span class="tchip">GitHub</span><span class="tchip">Google AI Studio</span><span class="tchip">Antigravity</span><span class="tchip">Supabase</span>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="band">
+      <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="#8AB4F8" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><b>Mon, Nov 23, 2026</b></div>
+      <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBC04" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg><b>2:00 – 5:00 PM</b></div>
+      <div class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><b>PW IOI, Bengaluru</b></div>
+      <div class="cta">Win goodies → Register</div>
+    </div>
+  </div>
+  <div class="fbar"></div>
+</div>
+</body></html>

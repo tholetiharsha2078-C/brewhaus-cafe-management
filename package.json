@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "game": "vite nokia-snake --port 5174",
     "dev:api": "wrangler dev --port 8787 --local --var ENVIRONMENT:development",
     "build": "vite build",
     "start": "npm run build && wrangler dev --port 8787 --local --var ENVIRONMENT:development",

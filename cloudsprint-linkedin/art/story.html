@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .canvas{width:1080px;height:1920px;padding:92px 84px 76px;display:flex;flex-direction:column;justify-content:space-between;}
+  .art{position:absolute;top:-30px;right:-180px;width:900px;opacity:.55;transform:rotate(-7deg);
+    filter:drop-shadow(0 50px 90px rgba(66,133,244,.3));
+    -webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);
+    mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);}
+  header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brandmark{width:50px;height:50px;border-radius:15px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));display:grid;place-items:center;}
+  .brandmark span{font-family:'Space Grotesk';font-weight:700;font-size:15px;}
+  .bt .a{font-size:16px;font-weight:700;color:#E7EDFB;}
+  .bt .b{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7E8DB0;margin-top:3px;}
+
+  .mid{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-start;}
+  .badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:12px 20px;border-radius:999px;
+    background:rgba(251,188,4,.13);border:1px solid rgba(251,188,4,.42);color:#FFD466;
+    font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .badge i{width:8px;height:8px;border-radius:50%;background:#FBBC04;box-shadow:0 0 14px #FBBC04;display:block;}
+  .cw{font-family:'Space Grotesk';font-weight:700;font-size:196px;line-height:.76;letter-spacing:-.045em;margin-top:34px;
+    text-shadow:0 30px 80px rgba(0,0,0,.7);}
+  .sw{margin-top:8px;}
+  .sw em{font-family:'Space Grotesk';font-style:italic;font-weight:700;font-size:238px;line-height:.82;letter-spacing:-.055em;
+    display:inline-block;transform:skewX(-6deg);}
+  .lead{margin-top:46px;font-size:33px;line-height:1.5;color:#AFC0DE;font-weight:500;letter-spacing:-.01em;max-width:900px;}
+  .lead b{color:#fff;font-weight:700;}
+
+  .rows{position:relative;z-index:3;display:flex;flex-direction:column;gap:14px;}
+  .row{display:flex;align-items:center;gap:20px;padding:28px 28px;border-radius:20px;
+    border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
+  .row svg{width:26px;height:26px;flex:0 0 auto;}
+  .row .k{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8FA0C6;}
+  .row .v{font-size:29px;font-weight:750;margin-top:4px;letter-spacing:-.01em;}
+
+  .cta{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    padding:36px 36px;border-radius:26px;
+    background:linear-gradient(100deg,#1B3FD8,#4285F4 34%,#7B5BF0 58%,#EA4335 84%,#FBBC04);
+    box-shadow:0 30px 70px -26px rgba(66,133,244,.95), inset 0 1px 0 rgba(255,255,255,.32);}
+  .cta .t{font-size:36px;font-weight:850;letter-spacing:-.025em;color:#fff;}
+  .cta .t small{display:block;font-size:21px;font-weight:600;opacity:.9;margin-top:6px;letter-spacing:0;}
+  .arrow{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;}
+
+  .foot{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;
+    font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6B7A9B;}
+  .fbar{position:absolute;left:0;right:0;bottom:0;height:10px;z-index:6;
+    background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC04,#34A853);}
+</style></head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <img class="art" src="cloud.svg" alt="">
+  <header>
+    <div class="brand">
+      <div class="brandmark"><span>GDG</span></div>
+      <div class="bt"><div class="a">GDG on Campus · PW IOI</div><div class="b">Bengaluru · Build with AI</div></div>
+    </div>
+    <div class="chip" style="font-size:14px;padding:9px 16px"><span class="dot" style="color:#34A853;background:#34A853"></span>Seats limited</div>
+  </header>
+
+  <div class="mid">
+    <div class="badge"><i></i>Pre-Hackathon Workshop</div>
+    <div class="cw">CLOUD</div>
+    <div class="sw"><em class="grad-text">SPRINT</em></div>
+    <div class="lead">Three hours of guided, hands-on building on Google's <b>agent-first</b> stack — so you walk into PromptWars with a working app, not a blank README.</div>
+  </div>
+
+  <div class="rows">
+    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#8AB4F8" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><div><div class="k">Date</div><div class="v">Mon, Nov 23, 2026</div></div></div>
+    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBC04" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg><div><div class="k">Time</div><div class="v">2:00 – 5:00 PM</div></div></div>
+    <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="1.9" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><div class="k">Venue</div><div class="v">PW Institute of Innovation</div></div></div>
+  </div>
+
+  <div class="cta">
+    <div class="t">Win goodies. Build from scratch.<small>Powered by Google Cloud × Antigravity</small></div>
+    <div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B1226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <div class="foot"><span>#CloudSprint · #PromptWars</span><span>Link in comments</span></div>
+  <div class="fbar"></div>
+</div>
+</body></html>

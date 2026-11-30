@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  .canvas{width:1080px;height:1080px;padding:56px 64px 0;}
+  header{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3;}
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brandmark{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+    display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);}
+  .brandmark span{font-family:'Space Grotesk';font-weight:700;font-size:16px;letter-spacing:-.02em;}
+  .brandtxt .a{font-size:16px;font-weight:700;letter-spacing:.02em;color:#E7EDFB;}
+  .brandtxt .b{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7E8DB0;margin-top:2px;}
+
+  .art{position:absolute;top:-56px;right:-110px;width:700px;opacity:.62;z-index:0;transform:rotate(-5deg);filter:drop-shadow(0 40px 80px rgba(66,133,244,.28));
+    -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 101%);mask-image:linear-gradient(to bottom,#000 80%,transparent 101%);}
+
+  .badges{display:flex;gap:12px;margin-top:84px;position:relative;z-index:3;}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;
+    font-size:14px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+  .b1{background:rgba(251,188,4,.13);border:1px solid rgba(251,188,4,.42);color:#FFD466;}
+  .b1 i{width:8px;height:8px;border-radius:50%;background:#FBBC04;box-shadow:0 0 14px #FBBC04;display:block;}
+  .b2{border:1px solid rgba(255,255,255,.16);color:#C6D2EC;background:rgba(255,255,255,.05);}
+  .b2 b{font-weight:800;color:#fff;}
+
+  .wordwrap{position:relative;z-index:2;margin-top:36px;}
+  .cloud-word{font-family:'Space Grotesk';font-weight:700;font-size:164px;line-height:.78;letter-spacing:-.045em;color:#fff;
+    text-shadow:0 30px 80px rgba(0,0,0,.7);}
+  .sprint{position:relative;display:inline-block;margin-top:8px;}
+  .sprint em{font-family:'Space Grotesk';font-style:italic;font-weight:700;font-size:210px;line-height:.82;
+    letter-spacing:-.055em;display:inline-block;transform:skewX(-6deg);}
+  .streak{position:absolute;left:-190px;top:36%;width:150px;height:12px;border-radius:99px;
+    background:linear-gradient(90deg,transparent,#4285F4,#EA4335,#FBBC04);opacity:.6;}
+  .streak.s2{top:70%;left:-150px;width:110px;opacity:.38;}
+
+  .sub{position:relative;z-index:3;margin-top:34px;display:flex;align-items:center;gap:14px;font-size:23px;font-weight:600;color:#D5DEF4;letter-spacing:-.01em;}
+  .gpill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:20px;font-weight:700;color:#fff;}
+
+  .cards{position:relative;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px;}
+  .info{padding:20px 18px;gap:13px;border-radius:20px;}
+  .info .v{font-size:17px;font-weight:700;}
+  .info .k{font-size:10.5px;letter-spacing:.16em;}
+
+  .cta{position:relative;z-index:3;margin-top:18px;display:flex;align-items:center;justify-content:space-between;
+    padding:21px 26px;border-radius:22px;overflow:hidden;
+    background:linear-gradient(100deg,#1B3FD8 0%,#4285F4 34%,#7B5BF0 58%,#EA4335 84%,#FBBC04 100%);
+    box-shadow:0 24px 60px -22px rgba(66,133,244,.85), inset 0 1px 0 rgba(255,255,255,.35);}
+  .cta .l{font-size:27px;font-weight:800;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.25);}
+  .cta .l span{opacity:.88;font-weight:600;font-size:19px;display:block;letter-spacing:0;margin-top:3px;}
+  .cta .arrow{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;flex:0 0 auto;}
+  .cta .arrow svg{width:24px;height:24px;}
+
+  .strip{position:relative;z-index:3;margin-top:26px;display:flex;align-items:center;justify-content:space-between;}
+  .tools{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:650;color:#B9C6E4;}
+  .tchip{padding:7px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);}
+  .handle{font-size:13.5px;font-weight:600;color:#6F7E9F;letter-spacing:.04em;}
+
+  .stub{position:relative;z-index:3;margin-top:30px;}
+  .stub .hr{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,255,255,.16),rgba(255,255,255,.02));}
+  .stub .row{display:flex;align-items:center;justify-content:space-between;padding-top:16px;
+    font-size:13px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#7C8BAE;}
+  .stub .row b{color:#E9EEFB;font-weight:800;}
+  .fbar{position:absolute;left:0;right:0;bottom:0;height:8px;
+    background:linear-gradient(90deg,#4285F4,#EA4335,#FBBC04,#34A853);z-index:4;}
+</style></head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <img class="art" src="cloud.svg" alt="">
+
+  <header>
+    <div class="brand">
+      <div class="brandmark"><span>GDG</span></div>
+      <div class="brandtxt">
+        <div class="a">GDG on Campus · PW Institute of Innovation</div>
+        <div class="b">Bengaluru · Build with AI</div>
+      </div>
+    </div>
+    <div class="chip"><span class="dot" style="color:#34A853;background:#34A853"></span>Seats limited</div>
+  </header>
+
+  <div class="badges">
+    <div class="badge b1"><i></i>Pre-Hackathon Workshop</div>
+    <div class="badge b2">for <b>PromptWars</b></div>
+  </div>
+
+  <div class="wordwrap">
+    <div class="cloud-word">CLOUD</div>
+    <div class="sprint"><em class="grad-text">SPRINT</em></div>
+  </div>
+
+  <div class="sub">
+    Powered by
+    <span class="gpill">Google Cloud</span> ×
+    <span class="gpill">Antigravity</span>
+  </div>
+
+  <div class="cards">
+    <div class="info">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8AB4F8" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></div>
+      <div><div class="k">Date</div><div class="v">Mon, Nov 23, 2026</div></div>
+    </div>
+    <div class="info">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBC04" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></div>
+      <div><div class="k">Time</div><div class="v">2:00 – 5:00 PM</div></div>
+    </div>
+    <div class="info">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="1.9" stroke-linecap="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+      <div><div class="k">Venue</div><div class="v">PW IOI, Bengaluru</div></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="l">Win goodies. Build from scratch.<span>3 hours · zero setup · ship something real</span></div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#0B1226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+  </div>
+
+  <div class="strip">
+    <div class="tools">
+      <span class="tchip">GitHub</span>
+      <span class="tchip">Google AI Studio</span>
+      <span class="tchip">Antigravity</span>
+      <span class="tchip">Supabase</span>
+    </div>
+    <div class="handle">#CloudSprint · #PromptWars</div>
+  </div>
+
+  <div class="stub">
+    <div class="hr"></div>
+    <div class="row"><span>Free entry · <b>bring your laptop</b></span><span>Register → <b>link in comments</b></span></div>
+  </div>
+
+  <div class="fbar"></div>
+</div>
+</body></html>

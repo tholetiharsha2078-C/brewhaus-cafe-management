@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="carousel.css">
+<style>
+  /* ---------- 1 ---------- */
+  #r1 .body{justify-content:center;padding-top:0;}
+  #r1 .cw{font-family:'Space Grotesk';font-weight:700;font-size:162px;line-height:.78;letter-spacing:-.05em;margin-top:30px;
+    text-shadow:0 30px 80px rgba(0,0,0,.7);}
+  #r1 .sw{margin-top:6px;}
+  #r1 .sw em{font-family:'Space Grotesk';font-style:italic;font-weight:700;font-size:198px;line-height:.82;
+    letter-spacing:-.055em;display:inline-block;transform:skewX(-6deg);}
+  #r1 .lead{margin-top:34px;font-size:27px;}
+  #r1 .art{position:absolute;top:-60px;right:-140px;width:680px;opacity:.5;transform:rotate(-7deg);z-index:0;
+    filter:drop-shadow(0 40px 70px rgba(66,133,244,.28));
+    -webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);
+    mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);}
+  #r1 .chips{display:flex;gap:10px;margin-top:36px;}
+  #r1 .nextbar{position:absolute;left:68px;right:68px;bottom:104px;z-index:4;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:20px 24px;border-radius:18px;border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
+  #r1 .nextbar .k{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8FA0C6;}
+  #r1 .nextbar .t{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:5px;}
+  #r1 .nextbar .a{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;}
+  #r1 .tchip{padding:10px 15px;border-radius:11px;border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.045);font-size:14.5px;font-weight:650;color:#B9C6E4;}
+
+  /* ---------- 2 ---------- */
+  #r2 .body{zoom:1.16;}
+  #r2 .tl{margin-top:36px;display:flex;flex-direction:column;}
+  #r2 .it{display:flex;gap:24px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.09);}
+  #r2 .it:last-child{border-bottom:none;}
+  #r2 .tm{flex:0 0 120px;font-family:'Space Grotesk';font-size:21px;font-weight:700;letter-spacing:-.01em;}
+  #r2 .tx .h{font-size:24px;font-weight:800;letter-spacing:-.015em;color:#fff;}
+  #r2 .tx .d{font-size:17.5px;line-height:1.45;color:#A8B6D6;margin-top:5px;font-weight:500;}
+  #r2 .note{margin-top:26px;display:flex;align-items:center;gap:12px;padding:18px 22px;border-radius:14px;
+    background:rgba(52,168,83,.1);border:1px solid rgba(52,168,83,.32);font-size:16.5px;font-weight:650;color:#B7EBC9;}
+
+  /* ---------- 3 ---------- */
+  #r3 .body{zoom:1.26;}
+  #r3 .grid4{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  #r3 .tool{padding:28px;border-radius:20px;border:1px solid rgba(255,255,255,.11);
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));}
+  #r3 .tool .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);}
+  #r3 .tool .ic svg{width:24px;height:24px;}
+  #r3 .tool .n{font-size:22px;font-weight:800;letter-spacing:-.015em;}
+  #r3 .tool .d{font-size:16px;line-height:1.45;color:#A4B2D2;margin-top:7px;font-weight:500;}
+  #r3 .tag{margin-top:12px;display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:#8FA0C6;}
+
+  /* ---------- 4 ---------- */
+  #r4 .body{zoom:1.19;}
+  #r4 .less{margin-top:36px;display:flex;flex-direction:column;gap:16px;}
+  #r4 .l{display:flex;gap:20px;padding:24px 26px;border-radius:18px;border:1px solid rgba(255,255,255,.11);
+    background:rgba(255,255,255,.045);}
+  #r4 .l .n{font-family:'Space Grotesk';font-size:15px;font-weight:700;color:#4285F4;padding-top:4px;letter-spacing:.06em;}
+  #r4 .l .t{font-size:21.5px;line-height:1.42;font-weight:600;color:#E3EAF9;letter-spacing:-.01em;}
+  #r4 .l .t b{color:#fff;font-weight:800;}
+  #r4 .thanks{margin-top:26px;padding:24px 26px;border-radius:20px;
+    background:linear-gradient(100deg,rgba(66,133,244,.14),rgba(52,168,83,.12));border:1px solid rgba(255,255,255,.14);}
+  #r4 .thanks .k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8FA0C6;}
+  #r4 .thanks .t{font-size:20px;font-weight:700;color:#EDF2FF;margin-top:6px;line-height:1.4;}
+  #r4 .ask{margin-top:18px;display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:18px;
+    background:linear-gradient(100deg,#1B3FD8,#4285F4 36%,#7B5BF0 62%,#EA4335 88%,#FBBC04);}
+  #r4 .ask .t{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.015em;}
+  #r4 .ask .t small{display:block;font-size:14.5px;font-weight:600;opacity:.92;margin-top:3px;letter-spacing:0;}
+</style></head>
+<body>
+
+<!-- ===== 1 ===== -->
+<section class="slide" id="r1">
+  <div class="grid"></div>
+  <img class="art" src="cloud.svg" alt="">
+  <div class="top">
+    <div class="bl"><div class="bm">GDG</div><div class="bt"><div class="a">GDG on Campus · PW Institute of Innovation</div><div class="b">Bengaluru · Build with AI</div></div></div>
+    <div class="pnum">01 / 04</div>
+  </div>
+  <div class="body">
+    <div class="eyebrow"><i style="background:#34A853;box-shadow:0 0 12px #34A853"></i>Recap · Mon, 23 Nov 2026</div>
+    <div class="cw">WE</div>
+    <div class="sw"><em class="grad-text">SHIPPED.</em></div>
+    <p class="lead">CloudSprint is done. Three hours, one room, and a roomful of first deployments — here's what came out of it.</p>
+    <div class="chips">
+      <span class="tchip">Pre-Hackathon Workshop</span><span class="tchip">for PromptWars</span>
+    </div>
+  </div>
+  <div class="nextbar">
+    <div><div class="k">Next up</div><div class="t">PromptWars. Let's see what you build.</div></div>
+    <div class="a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1226" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+  </div>
+  <div class="foot"><span>Swipe for the recap →</span><span>#CloudSprint</span></div>
+  <div class="fbar"></div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="slide" id="r2">
+  <div class="grid"></div>
+  <img class="wm" src="cloud.svg" alt="">
+  <div class="top">
+    <div class="bl"><div class="bm">GDG</div><div class="bt"><div class="a">CloudSprint · recap</div><div class="b">The room</div></div></div>
+    <div class="pnum">02 / 04</div>
+  </div>
+  <div class="body">
+    <div class="eyebrow"><i></i>What actually happened</div>
+    <h2 style="margin-top:24px;font-size:64px">Three hours,<br>start to deploy.</h2>
+    <div class="tl">
+      <div class="it"><div class="tm">2:00 PM</div><div class="tx"><div class="h">Laptops open, excuses closed</div><div class="d">Setup done on the spot. No "I'll configure it at home" — everyone left with a working environment.</div></div></div>
+      <div class="it"><div class="tm">2:20 PM</div><div class="tx"><div class="h">Antigravity, live on the big screen</div><div class="d">Agents working across editor, terminal and browser — and artifacts you can actually review instead of trusting.</div></div></div>
+      <div class="it"><div class="tm">3:10 PM</div><div class="tx"><div class="h">Prompt → product</div><div class="d">Gemini in Google AI Studio for the thinking, Supabase for the backend, GitHub for the receipt.</div></div></div>
+      <div class="it"><div class="tm">4:30 PM</div><div class="tx"><div class="h">Demos, live links, goodies</div><div class="d">Rough first versions, real questions, and swag for the builds that stood out.</div></div></div>
+    </div>
+    <div class="note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#6BE39A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>Nobody sat this one out. That's the part we're proudest of.</div>
+  </div>
+  <div class="foot"><span>CloudSprint</span><span>02 / 04</span></div>
+  <div class="fbar"></div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="slide" id="r3">
+  <div class="grid"></div>
+  <img class="wm" src="cloud.svg" alt="">
+  <div class="top">
+    <div class="bl"><div class="bm">GDG</div><div class="bt"><div class="a">CloudSprint · recap</div><div class="b">The stack</div></div></div>
+    <div class="pnum">03 / 04</div>
+  </div>
+  <div class="body">
+    <div class="eyebrow"><i></i>What carried the room</div>
+    <h2 style="margin-top:24px">The stack we<br>actually used.</h2>
+    <div class="grid4">
+      <div class="tool">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8AB4F8" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-30 12 12)"/><circle cx="19" cy="8" r="1.4" fill="#8AB4F8" stroke="none"/></svg></div>
+        <div class="n">Google Antigravity</div>
+        <div class="d">Agent-first IDE. Agents across editor, terminal and browser, with artifacts you review line by line.</div>
+        <div class="tag">The cockpit</div>
+      </div>
+      <div class="tool">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBC04" stroke-width="1.9" stroke-linecap="round"><path d="M12 3l2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4z"/></svg></div>
+        <div class="n">Google AI Studio</div>
+        <div class="d">Where the prompts got tested properly, with Gemini, before a single line shipped.</div>
+        <div class="tag">The brain</div>
+      </div>
+      <div class="tool">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#34A853" stroke-width="1.9" stroke-linecap="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+        <div class="n">Supabase</div>
+        <div class="d">Postgres, auth and storage in minutes — so the demos had memory, not just a pretty screen.</div>
+        <div class="tag">The backend</div>
+      </div>
+      <div class="tool">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="1.9" stroke-linecap="round"><path d="M9 19c-4 1.2-4-2-6-2.6M15 21v-3.4c0-1 .1-1.4-.5-2 2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.9 5.6 3.2 5.6 3.2a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.2 9.6c0 4.6 2.8 5.7 5.5 6-.4.4-.5.9-.5 1.9V21"/></svg></div>
+        <div class="n">GitHub</div>
+        <div class="d">Every build has a repo. Proof beats a pitch, every single time.</div>
+        <div class="tag">The receipt</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>CloudSprint</span><span>03 / 04</span></div>
+  <div class="fbar"></div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="slide" id="r4">
+  <div class="grid"></div>
+  <img class="wm" src="cloud.svg" alt="">
+  <div class="top">
+    <div class="bl"><div class="bm">GDG</div><div class="bt"><div class="a">CloudSprint · recap</div><div class="b">What's next</div></div></div>
+    <div class="pnum">04 / 04</div>
+  </div>
+  <div class="body">
+    <div class="eyebrow"><i style="background:#34A853;box-shadow:0 0 12px #34A853"></i>Three things we're taking forward</div>
+    <h2 style="margin-top:22px">What the room<br>taught us.</h2>
+    <div class="less">
+      <div class="l"><div class="n">01</div><div class="t">A <b>working app</b> beats a perfect plan. Every time.</div></div>
+      <div class="l"><div class="n">02</div><div class="t">The people who shipped were the ones who <b>started ugly</b> and fixed it live.</div></div>
+      <div class="l"><div class="n">03</div><div class="t">Agents don't replace the thinking. They make the thinking <b>visible</b>.</div></div>
+    </div>
+    <div class="thanks">
+      <div class="k">Thank you</div>
+      <div class="t">Everyone who showed up, opened a laptop and shipped in public. That's the whole point of GDG on Campus.</div>
+    </div>
+    <div class="ask">
+      <div class="t">Next stop: PromptWars.<small>Tag your build or drop the link — we're reposting the best ones.</small></div>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </div>
+  </div>
+  <div class="foot"><span>#CloudSprint · #PromptWars</span><span>04 / 04</span></div>
+  <div class="fbar"></div>
+</section>
+
+<script>
+  (function(){
+    var h = location.hash.replace('#','');
+    if (h) { document.querySelectorAll('.slide').forEach(function(s){ s.classList.toggle('on', s.id === h); }); }
+    else { document.querySelectorAll('.slide').forEach(function(s){ s.classList.add('on'); }); }
+  })();
+</script>
+</body></html>

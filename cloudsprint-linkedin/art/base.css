@@ -1,0 +1,73 @@
+@font-face{font-family:'Inter';src:url('Inter-400.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:'Space Grotesk';src:url('SpaceGrotesk-400.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:block;}
+
+:root{
+  --blue:#4285F4;
+  --red:#EA4335;
+  --yellow:#FBBC04;
+  --green:#34A853;
+  --ink:#05070E;
+  --ink2:#0A1020;
+  --txt:#F5F7FF;
+  --mut:#9AA6C4;
+  --line:rgba(255,255,255,.10);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#05070E;}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;}
+.canvas{position:relative;overflow:hidden;background:
+  radial-gradient(1200px 700px at 12% -10%, rgba(66,133,244,.22), transparent 60%),
+  radial-gradient(900px 600px at 105% 8%, rgba(234,67,53,.16), transparent 60%),
+  radial-gradient(900px 700px at 85% 105%, rgba(52,168,83,.16), transparent 62%),
+  radial-gradient(700px 500px at 25% 115%, rgba(251,188,4,.13), transparent 65%),
+  linear-gradient(160deg,#080D1B 0%,#05070E 45%,#070B16 100%);
+  color:var(--txt);
+}
+.grid{position:absolute;inset:0;background-image:
+  linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(closest-side at 50% 45%, #000 55%, transparent 100%);
+  -webkit-mask-image:radial-gradient(closest-side at 50% 45%, #000 55%, transparent 100%);
+}
+.vignette{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%);}
+
+.grad-text{
+  background:linear-gradient(96deg,#4285F4 0%,#8AB4F8 18%,#EA4335 42%,#FBBC04 66%,#34A853 88%,#8CE8B0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+.chip{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(14px);
+  border-radius:999px;
+  padding:10px 18px;
+  font-size:17px;font-weight:600;letter-spacing:.01em;color:#DDE5FA;
+  white-space:nowrap;
+}
+.dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 12px currentColor;}
+
+.mono{font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;}
+
+/* neumorphic info card */
+.info{
+  display:flex;align-items:center;gap:16px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.14);
+  padding:18px 22px;
+}
+.info .ico{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+}
+.info .ico svg{width:22px;height:22px;}
+.info .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FA0C6;}
+.info .v{font-size:19px;font-weight:650;letter-spacing:-.01em;line-height:1.25;margin-top:3px;}
+
+.logo-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:18px;font-weight:600;color:#C9D4EC;}
+.logo-strip .sep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.28);}
